@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday App</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .phone {
+      width: 360px;
+      height: 720px;
+      background: #FFF1F3;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      position: absolute;
+      top: 0;
+      left: 100%;
+      transition: 0.5s ease;
+    }
+
+    .screen.active {
+      left: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 200px;
+      font-size: 26px;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 10px;
+      color: #555;
+    }
+
+    .profile {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #ccc;
+      margin: 20px auto;
+    }
+
+    .card {
+      background: #fff;
+      padding: 18px;
+      margin: 15px 0;
+      border-radius: 18px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .back {
+      cursor: pointer;
+      color: #FF6B81;
+      margin-bottom: 10px;
+    }
+
+    .message-box {
+      background: white;
+      padding: 20px;
+      border-radius: 18px;
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .memory {
+      background: white;
+      padding: 20px;
+      border-radius: 18px;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .surprise {
+      margin-top: 200px;
+      font-size: 60px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- Splash Screen -->
+  <div class="screen active" id="splash">
+    <h1>Happy Birthday in Advance 🎂</h1>
+    <p>Made just for you ❤️</p>
+  </div>
+
+  <!-- Home -->
+  <div class="screen" id="home">
+    <div class="profile"></div>
+    <h2 style="text-align:center;">ACHAL❤️💋</h2>
+
+    <div class="card" onclick="go('message')">💌 A Message</div>
+    <div class="card" onclick="go('memories')">📸 Memories</div>
+    <div class="card" onclick="go('surprise')">🎁 A Surprise</div>
+  </div>
+
+  <!-- Message -->
+  <div class="screen" id="message">
+    <div class="back" onclick="go('home')">← Back</div>
+    <div class="message-box">
+      On your special day,<br>
+      HEY!! I just want to tell you that how much you are special to me even after many fights and misunderstanding we are together 🧿<br>
+      I just want you to know<br>
+      how much you mean to me.<br><br>
+      Happy Birthday in advance  ❤️
+    </div>
+  </div>
+
+  <!-- Memories -->
+  <div class="screen" id="memories">
+    <div class="back" onclick="go('home')">← Back</div>
+    <div class="memory">That beautiful day 📸</div>
+    <div class="memory">Unforgettable moment (when i hold your hand in 10th in bus for the first time ❤️😭💋🧿) ✨</div>
+  </div>
+
+  <!-- Surprise -->
+  <div class="screen" id="surprise">
+    <div class="back" onclick="go('home')">← Back</div>
+    <div class="surprise">🎂</div>
+    <p>Thank you for being in my life ✨</p>
+  </div>
+
+</div>
+
+<script>
+  setTimeout(() => {
+    go('home');
+  }, 2500);
+
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
